@@ -26,7 +26,7 @@ if __name__ == "__main__":
     print("Part 2:", solve_part2(text))
 
 
-part_1_bruteforce_helper(barcode: str) -> int:
+def part_1_bruteforce_helper(barcode: str) -> int:
     for k in range(1, len(barcode) + 1):
         if all(len({c for c in barcode[i::k] if c != "?"}) <= 1 for i in range(k)):
             return k
