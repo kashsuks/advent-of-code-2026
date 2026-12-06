@@ -67,8 +67,7 @@ def solve_part2(text: str, anchors=ANCHORS, target: str = "2026") -> str:
     (c2, r2), (c3, r3) = rel("2"), rel("3")
     d2 = (anchors["2"][0] - t1[0], anchors["2"][1] - t1[1])
     d3 = (anchors["3"][0] - t1[0], anchors["3"][1] - t1[1])
-
-    # every light sits at t1 + col·u + row·v; solve for u and v using lights 2 and 3
+    
     det = c2 * r3 - c3 * r2
     u = [Fraction(r3 * d2[i] - r2 * d3[i], det) for i in (0, 1)]
     v = [Fraction(c2 * d3[i] - c3 * d2[i], det) for i in (0, 1)]
