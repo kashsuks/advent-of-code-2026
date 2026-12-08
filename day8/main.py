@@ -9,14 +9,15 @@ def parse(text: str) -> tuple[str, int, int]:
     return seed, start, length
 
 def char_at(seed: str, p: int) -> str:
-    # p is 0-indexed. After step k the string has L0 + k(k+1)/2 letters, so we
-    # never build it: just walk p back to the letter it was copied from.
-    # Step n appends seed positions n-1 .. 2n-2 reversed, so offset j in that
-    # block came from 2n-2-j. p ~ n^2/2 shrinks to ~2n each hop -> O(log log p).
+    # after step k the string has L0 + k(k+1)/2 letters
+    # just walk p back to the letter it was copied from
+    # step n appends seed positions n-1 .. 2n-2 reversed
+    # O(log log p)
     L0 = len(seed)
     while p >= L0:
         q = p - L0
-        m = (isqrt(8 * q + 1) - 1) // 2  # last full step: m(m+1)/2 <= q
+        # last full step: m(m+1)/2 <= q
+        m = (isqrt(8 * q + 1) - 1) // 2
         n, j = m + 1, q - m * (m + 1) // 2
         p = 2 * n - 2 - j
     return seed[p]
